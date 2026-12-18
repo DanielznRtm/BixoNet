@@ -23,7 +23,7 @@ npm audit        # checar vulnerabilidades
 Next.js com App Router, em JavaScript (sem TypeScript), e CSS global sem framework.
 
 - **Dados** (cidades, universidades, repúblicas) ficam em `data/`, separados das páginas. Números exibidos no site são calculados a partir deles, nunca escritos à mão.
-- **Animações** usam Motion (`motion/react`) dentro de componentes cliente (`"use client"`), mantendo as páginas como componentes de servidor. Envolva-as em `<MotionConfig reducedMotion="user">` para respeitar quem pede menos movimento.
+- **Animações** usam Motion (`motion/react`) dentro de componentes cliente (`"use client"`), mantendo as páginas como componentes de servidor. Use `m.div`, `m.p` etc. (`motion/react-m`) dentro de `<LazyMotion features={domAnimation} strict>`, e não `motion.div`, para baixar menos JavaScript; arrastar e animar layout exigem `domMax`. Envolva-as em `<MotionConfig reducedMotion="user">` para respeitar quem pede menos movimento.
 
 ## Cuidados
 
@@ -31,5 +31,6 @@ Next.js com App Router, em JavaScript (sem TypeScript), e CSS global sem framewo
 - **`next.config.mjs`**:
   - `allowedDevOrigins: ["*.app.github.dev"]` é necessário porque o projeto roda no GitHub Codespaces. Sem isso, o `next dev` bloqueia JS e recarga automática vindos do endereço encaminhado.
   - `agentRules: false` e `experimental.agentUpgrade: false` impedem o `next dev` de escrever o próprio bloco de instruções neste `AGENTS.md`. Mantenha desativados para o arquivo continuar sendo só o que escrevemos aqui.
+  - `experimental.inlineCss: true` põe o CSS dentro do HTML, o que adianta a primeira pintura. Vale enquanto o CSS for pequeno; se crescer muito, meça de novo.
 - **Dependências**: depois de mexer nelas, rodar `npm audit` e `npm run build`.
 - **Trocar pacotes com o `next dev` rodando** derruba o servidor ("Next.js package not found"). Pare o servidor antes de `npm install` e suba de novo depois.

@@ -22,6 +22,9 @@ npm audit        # checar vulnerabilidades
 
 Next.js com App Router, em JavaScript (sem TypeScript), e CSS global sem framework.
 
+- **Dados** (cidades, universidades, repúblicas) ficam em `data/`, separados das páginas. Números exibidos no site são calculados a partir deles, nunca escritos à mão.
+- **Animações** usam Motion (`motion/react`) dentro de componentes cliente (`"use client"`), mantendo as páginas como componentes de servidor. Envolva-as em `<MotionConfig reducedMotion="user">` para respeitar quem pede menos movimento.
+
 ## Cuidados
 
 - **Nomes de repúblicas, universidades e lugares**: manter exatamente como o usuário os forneceu, incluindo grafia e maiúsculas. Não "corrigir" sem perguntar.

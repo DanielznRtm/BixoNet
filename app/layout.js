@@ -1,9 +1,9 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Repúblicas de Sorocaba",
+  title: "BixoNet: em construção",
   description:
-    "Lista de repúblicas estudantis da UNESP e da UFSCar em Sorocaba.",
+    "Um lugar para calouros se apoiarem na mudança de cidade e no ingresso na universidade.",
 };
 
 export default function RootLayout({ children }) {

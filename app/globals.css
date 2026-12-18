@@ -1,24 +1,32 @@
 * { box-sizing: border-box; }
 
 body {
-  margin: 0 auto;
-  max-width: 960px;
-  padding: 2rem 1.25rem 3rem;
+  margin: 0;
   font-family: system-ui, sans-serif;
   line-height: 1.5;
   color: #222;
   background: #fff;
 }
 
-h1 { margin: 0 0 2rem; font-size: 2.25rem; line-height: 1.2; }
-h2 { margin: 0 0 1rem; padding-bottom: 0.4rem; border-bottom: 3px solid; }
-h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
-
+/* Ocupa a tela toda e recorta o foguete enquanto ele sobe de fora dela */
 main {
+  min-height: 100svh;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 2.5rem;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 2rem 1.25rem;
+  overflow: clip;
+  text-align: center;
 }
 
-ul { margin: 0 0 1.5rem; padding: 0; list-style: none; }
-li { padding: 0.45rem 0; border-bottom: 1px solid #ddd; }
+.foguete { font-size: 5rem; line-height: 1; }
+.foguete span { display: inline-block; }
+
+h1 { margin: 0; font-size: 2.25rem; line-height: 1.2; }
+
+.frase { max-width: 38rem; margin: 0; font-size: 1.15rem; color: #444; }
+
+.numeros { display: flex; gap: 3rem; margin-top: 1.5rem; }
+.numeros p { margin: 0; color: #555; }
+.numeros strong { display: block; font-size: 2.5rem; line-height: 1.1; color: #0b5cad; }

@@ -1,4 +1,4 @@
-export default {
+const nextConfig = {
   // Permite o "npm run dev" pelo endereço do GitHub Codespaces
   allowedDevOrigins: ["*.app.github.dev"],
   // Impede o Next.js de gerar o AGENTS.md
@@ -9,3 +9,5 @@ export default {
     inlineCss: true,
   },
 };
+
+export default nextConfig;

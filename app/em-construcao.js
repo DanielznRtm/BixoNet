@@ -25,7 +25,12 @@ export default function EmConstrucao({ cidades, republicas }) {
             <m.span
               style={{ rotate: -45 }}
               animate={{ y: [0, -10, 0] }}
-              transition={{ delay: 1.8, duration: 2, repeat: Infinity, ease: "easeInOut" }}
+              transition={{
+                delay: 1.8,
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
             >
               🚀
             </m.span>
@@ -34,7 +39,9 @@ export default function EmConstrucao({ cidades, republicas }) {
           <m.h1 {...surgir(0.8)}>Em construção</m.h1>
 
           <m.p className="frase" {...surgir(1.1)}>
-            Estamos neste exato momento construindo o BixoNet, um lugar na internet para que calouros possam se apoiar em uma decisão tão importante que é a mudança de cidade e o ingresso na Universidade
+            Estamos neste exato momento construindo o BixoNet, um lugar na
+            internet para que calouros possam se apoiar em uma decisão tão
+            importante que é a mudança de cidade e o ingresso na Universidade
           </m.p>
 
           <m.div className="numeros" {...surgir(1.4)}>
@@ -42,7 +49,8 @@ export default function EmConstrucao({ cidades, republicas }) {
               <strong>{cidades}</strong> {cidades === 1 ? "cidade" : "cidades"}
             </p>
             <p>
-              <strong>{republicas}</strong> {republicas === 1 ? "república" : "repúblicas"}
+              <strong>{republicas}</strong>{" "}
+              {republicas === 1 ? "república" : "repúblicas"}
             </p>
           </m.div>
         </main>

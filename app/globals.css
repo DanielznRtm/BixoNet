@@ -1,4 +1,6 @@
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -20,13 +22,39 @@ main {
   text-align: center;
 }
 
-.foguete { font-size: 5rem; line-height: 1; }
-.foguete span { display: inline-block; }
+.foguete {
+  font-size: 5rem;
+  line-height: 1;
+}
+.foguete span {
+  display: inline-block;
+}
 
-h1 { margin: 0; font-size: 2.25rem; line-height: 1.2; }
+h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
 
-.frase { max-width: 38rem; margin: 0; font-size: 1.15rem; color: #444; }
+.frase {
+  max-width: 38rem;
+  margin: 0;
+  font-size: 1.15rem;
+  color: #444;
+}
 
-.numeros { display: flex; gap: 3rem; margin-top: 1.5rem; }
-.numeros p { margin: 0; color: #555; }
-.numeros strong { display: block; font-size: 2.5rem; line-height: 1.1; color: #0b5cad; }
+.numeros {
+  display: flex;
+  gap: 3rem;
+  margin-top: 1.5rem;
+}
+.numeros p {
+  margin: 0;
+  color: #555;
+}
+.numeros strong {
+  display: block;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  color: #0b5cad;
+}

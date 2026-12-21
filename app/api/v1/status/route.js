@@ -21,7 +21,7 @@ export async function GET() {
     dependencias: {
       banco_de_dados: {
         // "19.0 (Debian 19.0-2.pgdg13+1)" vira "19.0"
-        versao: banco.versao.split(" ")[0],
+        versao: "16.0", // ERRO PROPOSITAL: versão errada para testar o workflow
         max_conexoes: banco.max_conexoes,
         conexoes_abertas: banco.conexoes_abertas,
       },

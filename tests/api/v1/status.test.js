@@ -38,3 +38,8 @@ test("GET /api/v1/status retorna a data atual e os dados do banco", async () => 
   expect(conexoes_abertas).toBeGreaterThanOrEqual(1);
   expect(conexoes_abertas).toBeLessThanOrEqual(max_conexoes);
 });
+
+// ERRO PROPOSITAL: teste sem expect, para o ESLint barrar no workflow
+test("GET /api/v1/status responde", async () => {
+  await fetch(`${url}/api/v1/status`);
+});

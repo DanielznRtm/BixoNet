@@ -3,6 +3,7 @@ import { once } from "node:events";
 import { createRequire } from "node:module";
 import { createServer } from "node:net";
 import { setTimeout as esperar } from "node:timers/promises";
+import pg from "pg";
 
 const TEMPO_LIMITE = 30_000;
 const next = createRequire(import.meta.url).resolve("next/dist/bin/next");
@@ -55,7 +56,29 @@ async function desligar(servidor) {
   clearTimeout(forcar);
 }
 
+// Falha logo, com uma mensagem clara, em vez de esperar o build para os testes quebrarem
+async function conferirBanco() {
+  if (!process.env.DATABASE_URL) {
+    throw new Error("DATABASE_URL não definida. Crie o .env.development");
+  }
+  const cliente = new pg.Client({ connectionString: process.env.DATABASE_URL });
+  try {
+    await cliente.connect();
+  } catch (erro) {
+    throw new Error(
+      "O banco não respondeu. Ele está rodando? (npm run db:up)",
+      {
+        cause: erro,
+      },
+    );
+  } finally {
+    await cliente.end().catch(() => {});
+  }
+}
+
 export default async function preparar(projeto) {
+  await conferirBanco();
+
   const [codigo] = await once(rodarNext("build"), "exit");
   if (codigo !== 0) throw new Error("O build falhou");
 

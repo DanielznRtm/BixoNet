@@ -11,6 +11,23 @@ jobs:
     name: Build e Vitest
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Banco de verdade para os testes E2E; as credenciais só valem aqui no CI
+    services:
+      postgres:
+        image: postgres:19
+        env:
+          POSTGRES_USER: bixonet
+          POSTGRES_PASSWORD: bixonet
+          POSTGRES_DB: bixonet
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U bixonet -d bixonet"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://bixonet:bixonet@localhost:5432/bixonet
     steps:
       - uses: actions/checkout@v7
 

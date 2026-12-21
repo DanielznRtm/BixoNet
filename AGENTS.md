@@ -17,6 +17,7 @@ npm run build    # build de produção
 npm run start    # servir o build de produção
 npm run lint     # checar o código com o ESLint (lint:fix corrige o que der)
 npm run format   # formatar com o Prettier (format:check só confere)
+npm test         # build + testes (Vitest) num servidor temporário, desligado no fim
 npm audit        # checar vulnerabilidades
 ```
 

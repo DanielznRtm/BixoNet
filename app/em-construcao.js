@@ -36,7 +36,7 @@ export default function EmConstrucao({ cidades, republicas }) {
             </m.span>
           </m.div>
 
-          <m.h1 {...surgir(0.8)}>Olá</m.h1>
+          <m.h1 {...surgir(0.8)}>Em construção</m.h1>
 
           <m.p className="frase" {...surgir(1.1)}>
             Estamos neste exato momento construindo o BixoNet, um lugar na

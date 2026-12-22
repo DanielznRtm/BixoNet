@@ -15,9 +15,11 @@ npm install      # instalar dependências
 npm run dev      # servidor de desenvolvimento (porta 3000; use -- -p 8000 para outra)
 npm run build    # build de produção
 npm run start    # servir o build de produção
+npm run db:up    # subir o Postgres local no Docker (espera ficar pronto)
+npm run db:down  # parar o Postgres (os dados ficam no volume)
 npm run lint     # checar o código com o ESLint (lint:fix corrige o que der)
 npm run format   # formatar com o Prettier (format:check só confere)
-npm test         # build + testes (Vitest) num servidor temporário, desligado no fim
+npm test         # build + testes (Vitest) num servidor temporário, desligado no fim (precisa do banco no ar)
 npm audit        # checar vulnerabilidades
 ```
 
@@ -26,7 +28,17 @@ npm audit        # checar vulnerabilidades
 Next.js com App Router, em JavaScript (sem TypeScript), e CSS global sem framework.
 
 - **Dados** (cidades, universidades, repúblicas) ficam em `data/`, separados das páginas. Números exibidos no site são calculados a partir deles, nunca escritos à mão.
+- **Banco local**: Postgres 19 no Docker, definido em `compose.yaml`. As credenciais e a `DATABASE_URL` ficam em `.env.development`, versionado de propósito: as credenciais só valem para o banco local. Segredos de verdade vão em `.env.local` (fora do git). O `next dev` lê esses arquivos sozinho. Os dados ficam no volume `db-data`, montado em `/var/lib/postgresql` (a partir do Postgres 18 o volume vai ali, não em `.../data`).
+- **API** fica em `app/api/v1/`, com Route Handlers (`route.js`). O acesso ao banco passa por `infra/database.js` (pool do `pg`). Ele prefere a `DATABASE_URL`; sem ela, usa `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASSWORD` e `POSTGRES_DB`. Banco fora de `localhost` sempre usa SSL com o certificado conferido.
+- **Banco do Preview**: Postgres no Neon; a `DATABASE_URL` fica cadastrada na Vercel, no ambiente Preview.
 - **Animações** usam Motion (`motion/react`) dentro de componentes cliente (`"use client"`), mantendo as páginas como componentes de servidor. Use `m.div`, `m.p` etc. (`motion/react-m`) dentro de `<LazyMotion features={domAnimation} strict>`, e não `motion.div`, para baixar menos JavaScript; arrastar e animar layout exigem `domMax`. Envolva-as em `<MotionConfig reducedMotion="user">` para respeitar quem pede menos movimento.
+
+## Testes
+
+- **Toda rota precisa de um teste E2E**: páginas e rotas da API. O teste faz requisições HTTP ao servidor de verdade e, quando a rota usa o banco, confere o resultado no banco de verdade, sem mocks. Os testes ficam em `tests/`, seguindo o caminho da rota (`/api/v1/status` → `tests/api/v1/status.test.js`).
+- O ESLint aplica as regras recomendadas do `@vitest/eslint-plugin` nos arquivos `tests/**/*.test.js`.
+- O `tests/servidor.js` confere se o banco responde, faz o build e sobe o `next start` numa porta livre; os testes pegam o endereço com `inject("url")`. Quem usar `infra/database.js` num teste chama `encerrar()` no `afterAll`.
+- O servidor dos testes roda em modo produção, que não lê o `.env.development`; por isso o `vitest.config.mjs` carrega esse arquivo. No CI, o workflow sobe um Postgres e define a `DATABASE_URL`.
 
 ## Cuidados
 

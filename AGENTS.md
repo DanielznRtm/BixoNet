@@ -29,7 +29,8 @@ Next.js com App Router, em JavaScript (sem TypeScript), e CSS global sem framewo
 
 - **Dados** (cidades, universidades, repúblicas) ficam em `data/`, separados das páginas. Números exibidos no site são calculados a partir deles, nunca escritos à mão.
 - **Banco local**: Postgres 19 no Docker, definido em `compose.yaml`. As credenciais e a `DATABASE_URL` ficam em `.env.development`, versionado de propósito: as credenciais só valem para o banco local. Segredos de verdade vão em `.env.local` (fora do git). O `next dev` lê esses arquivos sozinho. Os dados ficam no volume `db-data`, montado em `/var/lib/postgresql` (a partir do Postgres 18 o volume vai ali, não em `.../data`).
-- **API** fica em `app/api/v1/`, com Route Handlers (`route.js`). O acesso ao banco passa por `infra/database.js` (pool do `pg`).
+- **API** fica em `app/api/v1/`, com Route Handlers (`route.js`). O acesso ao banco passa por `infra/database.js` (pool do `pg`). Ele prefere a `DATABASE_URL`; sem ela, usa `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASSWORD` e `POSTGRES_DB`. Banco fora de `localhost` sempre usa SSL com o certificado conferido.
+- **Banco do Preview**: Postgres no Neon; a `DATABASE_URL` fica cadastrada na Vercel, no ambiente Preview.
 - **Animações** usam Motion (`motion/react`) dentro de componentes cliente (`"use client"`), mantendo as páginas como componentes de servidor. Use `m.div`, `m.p` etc. (`motion/react-m`) dentro de `<LazyMotion features={domAnimation} strict>`, e não `motion.div`, para baixar menos JavaScript; arrastar e animar layout exigem `domMax`. Envolva-as em `<MotionConfig reducedMotion="user">` para respeitar quem pede menos movimento.
 
 ## Testes

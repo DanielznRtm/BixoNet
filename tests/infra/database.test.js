@@ -46,8 +46,14 @@ test("usa as credenciais separadas quando não há DATABASE_URL", () => {
   expect(cliente.ssl).toBe(true);
 });
 
-test("não mostra a DATABASE_URL no erro quando ela é inválida", () => {
-  expect(() =>
-    configurarConexao({ DATABASE_URL: "postgresql://u:s3nha@host:porta/b" }),
-  ).toThrow(/^DATABASE_URL inválida$/);
+test.each([
+  "postgresql://u:s3nha@host:porta/b",
+  "psql 'postgresql://u:s3nha@host/b'",
+  '"postgresql://u:s3nha@host/b"',
+  "u:s3nha@host/b",
+])("recusa a DATABASE_URL inválida sem mostrar a senha (%#)", (valor) => {
+  const configurar = () => configurarConexao({ DATABASE_URL: valor });
+
+  expect(configurar).toThrow(/^DATABASE_URL inválida/);
+  expect(configurar).not.toThrow(/s3nha/);
 });

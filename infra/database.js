@@ -7,8 +7,13 @@ const HOSTS_LOCAIS = ["localhost", "127.0.0.1", "[::1]", "::1"];
 export function configurarConexao(env) {
   if (env.DATABASE_URL) {
     // O erro do new URL() mostraria a senha nos logs
-    if (!URL.canParse(env.DATABASE_URL)) {
-      throw new Error("DATABASE_URL inválida");
+    if (
+      !/^postgres(ql)?:\/\//.test(env.DATABASE_URL) ||
+      !URL.canParse(env.DATABASE_URL)
+    ) {
+      throw new Error(
+        "DATABASE_URL inválida: use só a URL, começando com postgresql://, sem aspas, sem o comando psql e sem o nome da variável",
+      );
     }
     const url = new URL(env.DATABASE_URL);
     if (!HOSTS_LOCAIS.includes(url.hostname)) {

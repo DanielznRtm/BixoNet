@@ -40,6 +40,16 @@ Next.js com App Router, em JavaScript (sem TypeScript), e CSS global sem framewo
 - O `tests/servidor.js` confere se o banco responde, faz o build e sobe o `next start` numa porta livre; os testes pegam o endereço com `inject("url")`. Quem usar `infra/database.js` num teste chama `encerrar()` no `afterAll`.
 - O servidor dos testes roda em modo produção, que não lê o `.env.development`; por isso o `vitest.config.mjs` carrega esse arquivo. No CI, o workflow sobe um Postgres e define a `DATABASE_URL`.
 
+## Fluxo de trabalho (GitHub Flow)
+
+Nunca faça commit direto na `main`. Toda mudança segue estes passos:
+
+1. Parta sempre da `main` atualizada: `git switch main && git pull --ff-only`.
+2. Crie uma branch com nome curto e descritivo: `git switch -c nome-da-mudanca`.
+3. Faça os commits, envie a branch e abra um PR para a `main`.
+4. Espere os checks do PR (lint, testes e deploy do preview) passarem. Faça o merge só quando o usuário pedir, com merge commit (`gh pr merge --merge`).
+5. Depois do merge, volte para a `main`, atualize-a e apague a branch local (`git branch -d nome-da-mudanca`) e a remota (`git push origin --delete nome-da-mudanca`). Use `-d`, não `-D`: ele se recusa a apagar commits que não foram mesclados.
+
 ## Cuidados
 
 - **Nomes de repúblicas, universidades e lugares**: manter exatamente como o usuário os forneceu, incluindo grafia e maiúsculas. Não "corrigir" sem perguntar.

@@ -9,6 +9,8 @@ if (existsSync(".env.development")) process.loadEnvFile(".env.development");
 export default defineConfig({
   test: {
     include: ["tests/**/*.test.js"],
+    // Um teste que termina sem executar nenhum expect falha
+    expect: { requireAssertions: true },
     // Confere o banco, faz o build, sobe o servidor antes dos testes e o desliga no fim
     globalSetup: "./tests/servidor.js",
   },

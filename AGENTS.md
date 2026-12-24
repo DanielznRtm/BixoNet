@@ -37,7 +37,8 @@ Next.js com App Router, em JavaScript (sem TypeScript), e CSS global sem framewo
 ## Testes
 
 - **Toda rota precisa de um teste E2E**: páginas e rotas da API. O teste faz requisições HTTP ao servidor de verdade e, quando a rota usa o banco, confere o resultado no banco de verdade, sem mocks. Os testes ficam em `tests/`, seguindo o caminho da rota (`/api/v1/status` → `tests/api/v1/status.test.js`).
-- O ESLint aplica as regras recomendadas do `@vitest/eslint-plugin` nos arquivos `tests/**/*.test.js`.
+- O ESLint aplica as regras recomendadas do `@vitest/eslint-plugin` nos arquivos `tests/**/*.test.js`. Em tudo que fica em `tests/`, também bloqueia mocks (`vi.mock`, `vi.fn`, `vi.spyOn` etc.) com `vitest/no-restricted-vi-methods`.
+- O Vitest falha o teste que termina sem executar nenhum `expect` (`expect.requireAssertions`).
 - O `tests/servidor.js` confere se o banco responde, faz o build e sobe o `next start` numa porta livre; os testes pegam o endereço com `inject("url")`. Quem usar `infra/database.js` num teste chama `encerrar()` no `afterAll`.
 - O servidor dos testes roda em modo produção, que não lê o `.env.development`; por isso o `vitest.config.mjs` carrega esse arquivo. No CI, o workflow sobe um Postgres e define a `DATABASE_URL`.
 

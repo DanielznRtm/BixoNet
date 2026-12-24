@@ -27,6 +27,7 @@ npm audit        # checar vulnerabilidades
 
 Next.js com App Router, em JavaScript (sem TypeScript), e CSS global sem framework.
 
+- **Node.js 26**, fixado em `engines.node` no `package.json`, de onde o CI e a Vercel leem a versão. O `.nvmrc` repete a versão para o nvm (`nvm install` instala e ativa); ao trocar de versão, mude os dois.
 - **Dados** (cidades, universidades, repúblicas) ficam em `data/`, separados das páginas. Números exibidos no site são calculados a partir deles, nunca escritos à mão.
 - **Banco local**: Postgres 19 no Docker, definido em `compose.yaml`. As credenciais e a `DATABASE_URL` ficam em `.env.development`, versionado de propósito: as credenciais só valem para o banco local. Segredos de verdade vão em `.env.local` (fora do git). O `next dev` lê esses arquivos sozinho. Os dados ficam no volume `db-data`, montado em `/var/lib/postgresql` (a partir do Postgres 18 o volume vai ali, não em `.../data`).
 - **API** fica em `app/api/v1/`, com Route Handlers (`route.js`). O acesso ao banco passa por `infra/database.js` (pool do `pg`). Ele prefere a `DATABASE_URL`; sem ela, usa `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASSWORD` e `POSTGRES_DB`. Banco fora de `localhost` sempre usa SSL com o certificado conferido.
